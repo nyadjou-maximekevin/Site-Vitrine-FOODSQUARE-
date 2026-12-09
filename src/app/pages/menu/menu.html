@@ -1,0 +1,71 @@
+<section class="hero">
+  <div class="container hero__inner">
+    <div>
+      <span class="eyebrow">La carte · prix en FCFA</span>
+      <h1 class="hero__title">Le menu</h1>
+    </div>
+    <p>Sur place, à emporter, en précommande pour un retrait rapide ou en livraison. Tous nos produits sont certifiés halal.</p>
+  </div>
+</section>
+
+<nav class="tabs-wrap" aria-label="Catégories du menu">
+  <div class="container">
+    <div class="tabs">
+      @for (c of categories; track c.id) {
+        <a [attr.data-tab]="c.id" routerLink="/menu" [fragment]="c.id" (click)="query.set('')" [class.active]="active() === c.id"
+           [attr.aria-current]="active() === c.id ? 'true' : null">{{ c.label }}</a>
+      }
+    </div>
+  </div>
+</nav>
+
+<section class="carte">
+  <div class="container">
+    <label class="recherche">
+      <span class="sr-only">Rechercher un plat</span>
+      <fs-icon name="search" [size]="18" />
+      <input type="search" placeholder="Rechercher un plat (tacos, poulet, glace…)" [value]="query()" (input)="query.set($any($event.target).value)" />
+    </label>
+    <p class="sr-only" role="status">{{ query() ? resultCount() + ' résultat(s)' : '' }}</p>
+    @if (!resultCount()) {
+      <p class="aucun">Aucun plat ne correspond à « {{ query() }} ». <button type="button" (click)="query.set('')">Voir toute la carte</button></p>
+    }
+  </div>
+  <div class="container carte__grid">
+    @for (col of columns(); track $index) {
+      <div class="carte__col">
+        @for (c of col; track c.id) {
+          <article class="cat-card" [id]="c.id">
+            <div class="cat-card__img">
+              <img [src]="'images/' + c.image + '.webp'" alt="" loading="lazy" />
+              <span class="cat-card__count">{{ c.items.length }} choix</span>
+              <h2 class="cat-card__title">{{ c.title }}</h2>
+            </div>
+            <ul>
+              @for (it of c.items; track it.name) {
+                <li>
+                  <div>
+                    <h3>{{ it.name }}</h3>
+                    @if (it.desc) { <p>{{ it.desc }}</p> }
+                  </div>
+                  <div class="achat"><span class="price">{{ it.price }} F</span><fs-qty [key]="key(c.id, it.name)" /></div>
+                </li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container cta__inner">
+    <div>
+      <h2>Une envie ? Appelez, on prépare.</h2>
+      <p>Commande et livraison : <a [href]="'tel:' + site.phones.commande.tel">{{ site.phones.commande.display }}</a> — Restaurant :
+        <a [href]="'tel:' + site.phones.restaurant.tel">{{ site.phones.restaurant.display }}</a></p>
+    </div>
+    <a class="btn btn--bordeaux" [href]="'tel:' + site.phones.commande.tel"><fs-icon name="phone" [size]="15" /> Appeler maintenant</a>
+  </div>
+</section>

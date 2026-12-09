@@ -1,0 +1,144 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <span class="pill" [class.pill--closed]="!today.isOpen">
+        <i></i>
+        @if (today.isOpen) {
+          Ouvert aujourd'hui de {{ today.open }} à {{ today.close }} · Douala Grand Mall
+        } @else {
+          Fermé pour le moment · Aujourd'hui de {{ today.open }} à {{ today.close }}
+        }
+      </span>
+      <h1 class="hero__title">The real<br />taste.</h1>
+      <p class="hero__lead">Tacos généreux, burgers maison, kebabs et poulet pané croustillant. Le vrai goût, certifié
+        halal, servi du petit-déjeuner au dîner.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--jaune" routerLink="/menu">Voir le menu <fs-icon name="arrow" [size]="15" /></a>
+        <a class="btn btn--ghost" [href]="'tel:' + site.phones.commande.tel">
+          <fs-icon name="phone" [size]="15" /> <span class="hide-xs">Appeler le {{ site.phones.commande.display }}</span><span class="show-xs">Appeler</span>
+        </a>
+      </div>
+      <dl class="hero__stats">
+        <div><dt>7h – 22h</dt><dd>Ouvert 7 jours sur 7</dd></div>
+        <div><dt>100 %</dt><dd>Certifié halal</dd></div>
+        <div><dt>Dès 500 F</dt><dd>Petit-déjeuner</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__ring">
+        <img src="images/burger.webp" alt="Le FoodSquare Burger" width="487" height="506" fetchpriority="high" />
+      </div>
+      <span class="hero__halal">★ Certifié halal</span>
+      <span class="hero__price"><small>FoodSquare Burger</small>4 000 F</span>
+    </div>
+  </div>
+</section>
+
+<fs-ticker />
+
+<!-- FAVORIS -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="tag">Nos incontournables</span>
+        <h2 class="titre-l">Les favoris de la maison</h2>
+      </div>
+      <a class="link-arrow" routerLink="/menu">Voir toute la carte <fs-icon name="arrow" [size]="14" /></a>
+    </div>
+
+    <div class="favoris">
+      @for (f of favoris; track f.name) {
+        <article class="fav">
+          <div class="fav__img">
+            <img [src]="'images/' + f.image + '.webp'" [alt]="f.name" loading="lazy" />
+            @if (f.signature) { <span class="fav__sig">Signature</span> }
+            <span class="fav__price">{{ f.price }} F</span>
+          </div>
+          <div class="fav__body">
+            <h3>{{ f.name }}</h3>
+            <p>{{ f.desc }}</p>
+            <fs-qty [key]="key(f.cat, f.name)" />
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="cats">
+      @for (c of categories; track c.label) {
+        <a class="cat" routerLink="/menu" [fragment]="c.id">
+          <span class="cat__img"><img [src]="'images/' + c.image + '.webp'" alt="" loading="lazy" /></span>
+          <strong>{{ c.label }}</strong>
+          <small>dès {{ c.from }} F</small>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- BEST DEALS -->
+<section class="section deals">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow eyebrow--jaune">Menus complets · boisson + dessert</span>
+        <h2 class="titre-l deals__title">Best deals</h2>
+      </div>
+      <p>Un plat, une boisson et un dessert à prix malin. Idéal pour la pause déjeuner au Grand Mall.</p>
+    </div>
+    <div class="deals__grid">
+      @for (d of deals; track d.name; let i = $index) {
+        <article class="deal">
+          <header>
+            <h3>{{ d.name }}</h3>
+            <span class="deal__num">0{{ i + 1 }}</span>
+          </header>
+          <p>{{ d.desc }}</p>
+          <div class="achat">
+            <strong class="deal__price">{{ d.price }} <small>FCFA</small></strong>
+            <fs-qty [key]="key('best-deals', d.name)" />
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- EN FAMILLE -->
+<section class="section">
+  <div class="container famille">
+    <div class="famille__img">
+      <img src="images/box.webp" alt="Box de poulet pané et frites" loading="lazy" width="712" height="862" />
+    </div>
+    <div class="famille__text">
+      <span class="tag tag--jaune">En famille</span>
+      <h2 class="titre-l">Une grosse faim ?<br />Partagez une box.</h2>
+      <p class="famille__lead">De la Kid box à la General box et ses 25 pièces de poulet, il y a une box pour chaque tablée.</p>
+      <ul class="boxes">
+        @for (b of boxes; track b.name) {
+          <li>
+            <div><strong>{{ b.name }}</strong><span>{{ b.desc }}</span></div>
+            <div class="achat"><em>{{ b.price }} F</em><fs-qty [key]="key('famille', b.name)" /></div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- INFOS PRATIQUES -->
+<section class="infos">
+  <div class="container infos__grid">
+    <div class="info"><span class="info__ico"><fs-icon name="pin" /></span>
+      <div><h3>Adresse</h3><p>{{ site.address.line1 }}<br />Bonapriso / Texaco Aéroport</p></div></div>
+    <div class="info"><span class="info__ico"><fs-icon name="clock" /></span>
+      <div><h3>Horaires</h3><p>{{ site.hours.weekShort }} : {{ site.hours.week }}<br />{{ site.hours.mondayShort }} : {{ site.hours.monday }}</p></div></div>
+    <div class="info"><span class="info__ico"><fs-icon name="phone" /></span>
+      <div><h3>Commande</h3><p>Commande : <a [href]="'tel:' + site.phones.commande.tel">{{ site.phones.commande.display }}</a><br />
+        Restaurant : <a [href]="'tel:' + site.phones.restaurant.tel">{{ site.phones.restaurant.display }}</a></p></div></div>
+    <div class="info"><span class="info__ico"><fs-icon name="timer" /></span>
+      <div><h3>Précommande</h3><p>Commandez avant de venir,<br />retrait rapide au comptoir</p></div></div>
+  </div>
+</section>

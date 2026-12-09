@@ -1,0 +1,81 @@
+<section class="page-hero">
+  <div class="container">
+    <div>
+      <span class="eyebrow">Commande · prix en FCFA</span>
+      <h1>Ma commande</h1>
+    </div>
+    <p>Vérifiez vos plats, choisissez le mode de retrait : votre commande part sur WhatsApp, déjà rédigée.</p>
+  </div>
+</section>
+
+@if (!cart.count()) {
+  <section class="container vide card">
+    <p>Votre commande est vide. Choisissez vos plats sur la carte avec le bouton « + ».</p>
+    <a class="btn btn--orange" routerLink="/menu">Voir le menu</a>
+  </section>
+} @else {
+  <div class="container commande">
+    <section class="card panier" aria-label="Plats choisis">
+      <ul class="lignes">
+        @for (l of cart.lines(); track l.key) {
+          <li>
+            <div>
+              <h2>{{ l.name }}</h2>
+              @if (l.desc) { <p>{{ l.desc }}</p> }
+              @if (l.range) { <p>{{ l.price }} F selon votre choix, à indiquer dans les précisions.</p> }
+            </div>
+            <fs-qty [key]="l.key" />
+            <span class="price">{{ l.range ? 'dès ' : '' }}{{ format(l.from * l.qty) }}</span>
+          </li>
+        }
+      </ul>
+      <p class="total"><span>Total</span><strong>{{ cart.totalLabel() }}</strong></p>
+      @if (livraison) { <p class="frais">Hors éventuels frais de livraison, à confirmer avec le restaurant.</p> }
+      <div class="liens">
+        <a routerLink="/menu">Ajouter des plats</a>
+        <button type="button" (click)="cart.clear()">Vider la commande</button>
+      </div>
+    </section>
+
+    <form class="card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      @if (!today.isOpen) {
+        <p class="note">Le restaurant est fermé pour le moment. Il ouvre à {{ today.open }} : indiquez l'heure qui vous convient.</p>
+      }
+      <fieldset class="modes">
+        <legend>Mode de retrait</legend>
+        @for (m of modes; track m) {
+          <label [class.on]="form.controls.mode.value === m">
+            <input type="radio" formControlName="mode" [value]="m" class="sr-only" />{{ m }}
+          </label>
+        }
+      </fieldset>
+      <label class="field"><span>Nom</span>
+        <input formControlName="nom" autocomplete="name" [attr.aria-invalid]="invalid('nom')" />
+        @if (invalid('nom')) { <small>Indiquez votre nom.</small> }
+      </label>
+      <label class="field"><span>Téléphone</span>
+        <input formControlName="telephone" type="tel" autocomplete="tel" placeholder="+237 …" [attr.aria-invalid]="invalid('telephone')" />
+        @if (invalid('telephone')) { <small>Indiquez un numéro valide.</small> }
+      </label>
+      @if (livraison) {
+        <label class="field"><span>Adresse de livraison</span>
+          <input formControlName="adresse" autocomplete="street-address" placeholder="Quartier, rue, repère" [attr.aria-invalid]="invalid('adresse')" />
+          @if (invalid('adresse')) { <small>Indiquez où vous livrer.</small> }
+        </label>
+      }
+      <label class="field"><span>Heure souhaitée (facultatif)</span><input formControlName="heure" type="time" /></label>
+      <label class="field"><span>Précisions (facultatif)</span>
+        <textarea formControlName="precisions" rows="3" placeholder="Sauce, parfum, format de boisson…"></textarea>
+      </label>
+      <button type="submit" class="btn btn--whatsapp"><fs-icon name="whatsapp" [size]="18" /> Envoyer sur WhatsApp</button>
+      <p class="aide" role="status">
+        @if (sent()) {
+          Votre commande est rédigée dans WhatsApp : appuyez sur Envoyer pour la transmettre au restaurant.
+        } @else {
+          WhatsApp s'ouvre avec votre commande déjà rédigée.
+        }
+        Vous préférez appeler ? <a [href]="'tel:' + site.phones.commande.tel">{{ site.phones.commande.display }}</a>
+      </p>
+    </form>
+  </div>
+}

@@ -1,0 +1,129 @@
+<section class="hero">
+  <div class="container hero__inner">
+    <div>
+      <span class="eyebrow">Contact</span>
+      <h1 class="hero__title">On vous attend.</h1>
+    </div>
+    <p>Retrouvez-nous dans l'espace restauration du Douala Grand Mall. Pour une commande, une précommande ou un groupe,
+      appelez-nous ou écrivez-nous.</p>
+  </div>
+</section>
+
+<section class="container main">
+  <div class="infos">
+    <article class="card">
+      <span class="ico"><fs-icon name="phone" /></span>
+      <div>
+        <h2>Téléphone</h2>
+        <dl>
+          @for (p of phones; track p.tel) {
+            <div><dt>{{ p.label }}</dt><dd><a [href]="'tel:' + p.tel">{{ p.display }}</a></dd></div>
+          }
+        </dl>
+      </div>
+    </article>
+    <article class="card">
+      <span class="ico"><fs-icon name="pin" /></span>
+      <div><h2>Adresse</h2><p>Espace restauration du Douala Grand Mall, boutique F23<br />{{ site.address.line2 }}</p></div>
+    </article>
+    <article class="card">
+      <span class="ico"><fs-icon name="clock" /></span>
+      <div>
+        <h2>Horaires</h2>
+        <dl>
+          <div><dt>{{ site.hours.weekLabel }}</dt><dd>{{ site.hours.week }}</dd></div>
+          <div><dt>{{ site.hours.mondayLabel }}</dt><dd>{{ site.hours.monday }}</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="card">
+      <span class="ico"><fs-icon name="card" /></span>
+      <div><h2>Paiement</h2><p>Espèces et paiement mobile acceptés</p></div>
+    </article>
+  </div>
+
+  <form class="form card" id="ecrire" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <h2 class="form__title">Écrivez-nous</h2>
+    <p class="form__intro">Une précommande, un anniversaire, une commande de groupe ? Réponse rapide par téléphone ou WhatsApp.</p>
+
+    <fieldset class="motifs">
+      <legend>Vous nous écrivez pour</legend>
+      @for (m of motifs; track m) {
+        <label [class.on]="form.controls.motif.value === m">
+          <input type="radio" formControlName="motif" [value]="m" class="sr-only" />{{ m }}
+        </label>
+      }
+    </fieldset>
+
+    <div class="row">
+      <label class="field" [class.err]="invalid('nom')">
+        <span>Nom</span>
+        <input formControlName="nom" [attr.aria-invalid]="invalid('nom')" placeholder="Votre nom" autocomplete="name" />
+      </label>
+      <label class="field" [class.err]="invalid('telephone')">
+        <span>Téléphone</span>
+        <input formControlName="telephone" [attr.aria-invalid]="invalid('telephone')" type="tel" placeholder="+237 …" autocomplete="tel" />
+      </label>
+    </div>
+    <div class="row">
+      <label class="field"><span>Date</span><input formControlName="date" type="date" /></label>
+      <label class="field"><span>Heure de retrait</span><input formControlName="heure" type="time" min="07:00" max="22:00" /></label>
+    </div>
+    <label class="field" [class.err]="invalid('message')">
+      <span>Message</span>
+      <textarea formControlName="message" [attr.aria-invalid]="invalid('message')" rows="4" placeholder="Votre commande ou votre message…"></textarea>
+    </label>
+
+    @if (form.invalid && form.touched) {
+      <p class="form__err" role="alert">Merci d'indiquer votre nom, votre téléphone et votre message.</p>
+    }
+    @if (sent()) {
+      <p class="form__ok" role="status">Votre message est prêt dans WhatsApp : il ne reste plus qu'à l'envoyer. Merci !</p>
+    }
+
+    <div class="form__actions">
+      <button type="submit" class="btn btn--orange">Envoyer le message <fs-icon name="arrow" [size]="15" /></button>
+      <a class="btn btn--whatsapp" [href]="wa" target="_blank" rel="noopener"><fs-icon name="whatsapp" [size]="15" /> WhatsApp</a>
+    </div>
+  </form>
+</section>
+
+<section class="container">
+  <a class="map" [href]="site.mapsUrl" target="_blank" rel="noopener" aria-label="Ouvrir le Douala Grand Mall dans Google Maps">
+    <svg class="map__bg" viewBox="0 0 1000 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="1000" height="350" fill="#f3e6d3" />
+      <g fill="#e8d6bd">
+        <rect x="30" y="25" width="180" height="90" rx="8" /><rect x="240" y="25" width="160" height="90" rx="8" />
+        <rect x="30" y="165" width="170" height="160" rx="8" /><rect x="200" y="190" width="180" height="130" rx="8" />
+        <rect x="640" y="35" width="170" height="90" rx="8" /><rect x="840" y="30" width="140" height="120" rx="8" />
+        <rect x="690" y="210" width="130" height="120" rx="8" /><rect x="840" y="190" width="140" height="130" rx="8" />
+      </g>
+      <rect x="430" y="140" width="160" height="110" rx="10" fill="#f6c49b" />
+      <circle cx="105" cy="75" r="25" fill="#cfe3b8" /><circle cx="890" cy="260" r="34" fill="#cfe3b8" />
+      <g stroke="#fff" stroke-width="16"><path d="M0 145 H1000" /><path d="M0 290 H1000" stroke-width="10" /><path d="M410 0 V350" /><path d="M610 0 V350" stroke-width="10" /></g>
+      <path d="M0 145 H1000" stroke="#ffc93c" stroke-width="3" stroke-dasharray="14 10" />
+      <text x="510" y="275" text-anchor="middle" font-size="12" font-weight="600" fill="#b9997a" font-family="Poppins">DOUALA GRAND MALL</text>
+      <text x="870" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="#b9997a" font-family="Poppins">BONAPRISO</text>
+    </svg>
+    <span class="map__pin"></span>
+    <span class="map__label">
+      <img src="images/logo.png" alt="" width="34" height="34" />
+      <span><strong>FoodSquare · Douala Grand Mall</strong><small>Espace restauration · Bonapriso</small></span>
+    </span>
+    <span class="btn btn--bordeaux map__btn"><fs-icon name="pin" [size]="15" /> Ouvrir dans Google Maps</span>
+  </a>
+</section>
+
+<section class="section faq">
+  <div class="container">
+    <span class="tag tag--jaune">Questions fréquentes</span>
+    <div class="faq__grid">
+      @for (f of faq; track f.q) {
+        <details class="faq__item" open>
+          <summary>{{ f.q }}</summary>
+          <p>{{ f.r }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>

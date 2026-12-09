@@ -1,0 +1,119 @@
+/* FoodSquare – Maquette A « Signature FoodSquare » */
+@font-face { font-family: 'Anton'; src: url('/fonts/anton.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('/fonts/poppins-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('/fonts/poppins-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('/fonts/poppins-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('/fonts/poppins-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --bordeaux: #7a1f2b;
+  --bordeaux-dark: #5c1520;
+  --bordeaux-deep: #3d0c14;
+  --orange: #d9530c;
+  --orange-dark: #b8430a;
+  --jaune: #ffc93c;
+  --creme: #fff4e6;
+  --creme-2: #fde9d2;
+  --texte: #3b2a2a;
+  --gris: #7d6a66;
+  --blanc: #ffffff;
+  --whatsapp: #25d366;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(122, 31, 43, 0.1);
+  --font-titre: 'Anton', 'Impact', sans-serif;
+  --font-texte: 'Poppins', system-ui, sans-serif;
+  --container: 1180px;
+  --header-h: 72px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 70px); }
+body {
+  margin: 0;
+  font-family: var(--font-texte);
+  color: var(--texte);
+  background: var(--creme);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+h1, h2, h3, h4 { font-family: var(--font-titre); font-weight: 400; text-transform: uppercase; margin: 0; line-height: 1.02; letter-spacing: 0.005em; }
+p { margin: 0; }
+
+.container { width: min(var(--container), 100% - 48px); margin-inline: auto; }
+@media (max-width: 600px) { .container { width: calc(100% - 32px); } }
+
+.section { padding: 90px 0; }
+@media (max-width: 760px) { .section { padding: 60px 0; } }
+
+/* Étiquette inclinée (« Nos incontournables ») */
+.tag {
+  display: inline-block;
+  font-family: var(--font-titre);
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  padding: 4px 12px;
+  background: var(--orange);
+  color: var(--jaune);
+  transform: rotate(-3deg);
+  box-shadow: 3px 3px 0 var(--bordeaux);
+  margin-bottom: 10px;
+  &--jaune { background: var(--jaune); color: var(--bordeaux); box-shadow: 3px 3px 0 var(--bordeaux); }
+}
+.eyebrow {
+  display: block;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--orange); margin-bottom: 10px;
+}
+
+.titre-xl { font-size: clamp(44px, 7vw, 96px); }
+.titre-l { font-size: clamp(36px, 4.6vw, 56px); color: var(--bordeaux); }
+
+.section-head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px;
+  > p { max-width: 380px; color: var(--gris); font-size: 14px; }
+  @media (max-width: 760px) { flex-direction: column; align-items: flex-start; }
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 999px; padding: 12px 22px; font-weight: 600; font-size: 14px;
+  border: 2px solid transparent; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  white-space: nowrap;
+  &:hover { transform: translateY(-2px); }
+  &:focus-visible { outline: 3px solid var(--jaune); outline-offset: 2px; }
+  &--orange { background: var(--orange); color: #fff; box-shadow: 0 6px 16px rgba(217, 83, 12, .35); &:hover { background: var(--orange-dark); } }
+  &--jaune { background: var(--jaune); color: var(--bordeaux); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+  &--bordeaux { background: var(--bordeaux); color: #fff; }
+  &--ghost { border-color: rgba(255,255,255,.7); color: #fff; &:hover { background: rgba(255,255,255,.08); } }
+  &--outline { border-color: var(--bordeaux); color: var(--bordeaux); background: transparent; &:hover { background: var(--bordeaux); color: #fff; } }
+  &--whatsapp { background: var(--whatsapp); color: #fff; }
+}
+
+.price { font-family: var(--font-titre); color: var(--orange); white-space: nowrap; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media (max-width: 820px) { :root { --header-h: 64px; } }
+
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* Bandeau bordeaux des pages intérieures (même style que l'en-tête du menu) */
+.page-hero { background: var(--bordeaux); color: #fff; position: relative; overflow: hidden; padding: 56px 0 64px;
+  &::after { content: ''; position: absolute; right: -80px; top: -60px; width: 340px; height: 340px; border-radius: 50%; border: 50px solid rgba(255,255,255,.04); background: rgba(0,0,0,.06); }
+  .container { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; position: relative; z-index: 1; }
+  .container > p { max-width: 380px; font-size: 14px; color: rgba(255,255,255,.85); }
+  .eyebrow { color: var(--jaune); }
+  h1 { font-size: clamp(52px, 8vw, 104px); color: var(--jaune); text-shadow: 4px 4px 0 var(--bordeaux-deep); }
+  @media (max-width: 860px) { .container { flex-direction: column; align-items: flex-start; } }
+  @media (max-width: 560px) { padding: 36px 0 48px; &::after { display: none; } }
+}

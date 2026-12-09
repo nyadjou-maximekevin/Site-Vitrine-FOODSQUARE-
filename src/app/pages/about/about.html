@@ -1,0 +1,82 @@
+<section class="section histoire">
+  <div class="container histoire__grid">
+    <div>
+      <span class="tag">Notre histoire</span>
+      <h1 class="titre-xl histoire__title">Le vrai goût, c'est notre promesse.</h1>
+      <p>Installé dans l'espace restauration du Douala Grand Mall, à Bonapriso, FoodSquare sert une cuisine de rue généreuse,
+        du petit-déjeuner jusqu'au dîner : tacos, burgers maison, kebabs, poulet pané croustillant et grillades.</p>
+      <p>« The real taste », c'est une promesse simple : des produits certifiés halal, des portions qui rassasient vraiment
+        et un service rapide, que vous mangiez sur place, à emporter ou chez vous.</p>
+      <div class="histoire__ctas">
+        <a class="btn btn--orange" routerLink="/menu">Découvrir la carte <fs-icon name="arrow" [size]="15" /></a>
+        <a class="btn btn--outline" routerLink="/contact">Nous trouver</a>
+      </div>
+    </div>
+    <div class="mosaic">
+      <img class="mosaic__a" src="images/grillades.webp" alt="Grillades FoodSquare" loading="lazy" />
+      <img class="mosaic__b" src="images/cocktails.webp" alt="Cocktails" loading="lazy" />
+      <div class="mosaic__c"><strong>7j/7</strong><span>De 7h00 à 22h00 au Douala Grand Mall</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section valeurs">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Nos valeurs</span>
+        <h2 class="titre-l valeurs__title">Ce qui nous définit</h2>
+      </div>
+      <p>Quatre engagements tenus à chaque commande, de la première omelette du matin à la dernière box du soir.</p>
+    </div>
+    <div class="grid4">
+      @for (v of valeurs; track v.title) {
+        <article class="valeur">
+          <span class="valeur__ico"><fs-icon [name]="v.icon" [size]="20" /></span>
+          <h3>{{ v.title }}</h3>
+          <p>{{ v.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<fs-ticker />
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="tag tag--jaune">Une journée chez nous</span>
+        <h2 class="titre-l">Du matin au soir</h2>
+      </div>
+      <p>FoodSquare vous accompagne toute la journée, que ce soit pour un café avant le travail ou un repas en famille le week-end.</p>
+    </div>
+    <div class="journee">
+      @for (j of journee; track j.heure) {
+        <article class="moment">
+          <img [src]="'images/' + j.image + '.webp'" alt="" loading="lazy" />
+          <div class="moment__body">
+            <strong class="moment__heure">{{ j.heure }}</strong>
+            <h3>{{ j.title }}</h3>
+            <p>{{ j.text }}</p>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="services">
+      <span class="tag">Nos services</span>
+      <h2 class="titre-l">Comme vous voulez</h2>
+      <div class="grid4 services__grid">
+        @for (s of services; track s.title) {
+          <article class="service">
+            <fs-icon [name]="s.icon" [size]="20" />
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>
