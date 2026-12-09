@@ -1,57 +1,108 @@
-# FoodSquare – site vitrine (Angular)
+# FoodSquare, site vitrine et commande en ligne
 
-Site vitrine de FoodSquare (espace restauration du Douala Grand Mall), design revu à partir de la maquette A « Signature FoodSquare ».
+Site d'un fast-food de l'espace restauration du Douala Grand Mall (Cameroun) : tacos, burgers, kebabs, poulet pané.
+On y consulte la carte, on compose sa commande et on l'envoie au restaurant sur WhatsApp, déjà rédigée.
 
-## Démarrer
+Projet réel, réalisé à partir de la maquette « Signature FoodSquare » choisie par le client.
+
+![Accueil](docs/accueil.png)
+
+## Fonctionnalités
+
+- **Carte complète** : 11 catégories et plus de 70 plats, avec des onglets qui suivent le défilement de la page
+- **Recherche instantanée** dans la carte, sans tenir compte des accents (« boeuf » trouve « Bœuf »)
+- **Panier** : boutons + / − sur chaque plat, total en direct, commande conservée dans le navigateur
+- **Commande par WhatsApp** : mode de retrait (à emporter, sur place, livraison), adresse obligatoire en livraison,
+  message prêt à envoyer au restaurant, sans serveur à maintenir
+- **Ouvert / fermé en temps réel** à l'heure de Douala, avec la fermeture plus tôt le lundi et les jours fériés
+  (y compris ceux liés à Pâques)
+- **Formulaire de contact** qui ouvre WhatsApp avec le message rédigé
+- **Responsive** : barre d'actions fixe sur téléphone (appeler, WhatsApp, voir sa commande)
+- **SEO** : titre et description par page, données structurées `Restaurant` (schema.org), page 404 non indexée
+- **Accessibilité** : lien d'évitement, libellés sur les boutons d'icône, focus visible, animations réduites si demandé
+
+## Stack
+
+| Partie | Technologies |
+|---|---|
+| Frontend | Angular 22 (composants standalone, signals, nouveau control flow, `OnPush`), formulaires réactifs |
+| Style | SCSS, variables CSS, polices Anton et Poppins hébergées avec le site |
+| Tests | `node --test` (Node.js 24, TypeScript exécuté directement) |
+| Hébergement | Site statique, prêt pour Vercel (`vercel.json`) ou Netlify (`public/_redirects`) |
+
+## Choix techniques
+
+- **Pas de backend** : la commande part sur WhatsApp, le canal que le restaurant utilise déjà. Pas de serveur ni de
+  base de données à payer ou à maintenir.
+- **Panier en signals** : un service unique (`cart.ts`) expose les lignes, le nombre d'articles et le total en
+  `computed`, et les enregistre dans `localStorage` grâce à un `effect`. Les plats à plusieurs prix (« 500 / 1 000 F »)
+  comptent au prix le plus bas, avec la mention « dès ».
+- **Contenu séparé du code** : la carte (`menu.ts`) et les infos pratiques (`site.ts`) sont de simples données.
+  Changer un prix ou un horaire ne demande pas de toucher aux composants.
+- **Heure de Douala** : les horaires sont calculés en UTC+1 quel que soit le fuseau du visiteur. La date de Pâques
+  est obtenue par l'algorithme grégorien anonyme.
+- **Chargement par page** : chaque route est chargée à la demande (`loadComponent`).
+- **Polices locales** : Anton et Poppins sont servies par le site, qui ne dépend pas de Google Fonts.
+
+## Lancer le projet
 
 Prérequis : Node.js 22.22+ (ou 24.15+) et npm.
 
 ```bash
+git clone https://github.com/nyadjou-maximekevin/Site-Vitrine-FOODSQUARE-.git
+cd Site-Vitrine-FOODSQUARE-
 npm install
 npm start          # http://localhost:4200
 npm run build      # version de production dans dist/foodsquare/browser
-npm test           # vérifie la carte, les horaires et les liens WhatsApp
+npm test           # carte, horaires, jours fériés, lien WhatsApp
 ```
 
 ## Pages
 
-| Route        | Page      |
-|--------------|-----------|
-| `/`          | Accueil   |
-| `/menu`      | Menu      |
-| `/commande`  | Commande (panier envoyé par WhatsApp) |
-| `/a-propos`  | À propos  |
-| `/contact`   | Contact   |
-| autre        | Page introuvable |
+| Route | Page |
+|---|---|
+| `/` | Accueil : favoris, best deals, boxes à partager, infos pratiques |
+| `/menu` | Carte complète avec recherche et onglets |
+| `/commande` | Panier et envoi de la commande sur WhatsApp |
+| `/a-propos` | Histoire, valeurs, services |
+| `/contact` | Téléphones, horaires, formulaire, plan d'accès, FAQ |
+| autre | Page introuvable (404) |
 
-## Où modifier le contenu
+## Structure
 
-- **Carte et prix** : `src/app/data/menu.ts` (11 catégories, carte d'avril 2026).
-- **Téléphones, adresse, horaires, WhatsApp, Facebook** : `src/app/data/site.ts`.
-- **Photos et logo** : `public/images/` (extraits de la maquette et du menu).
-- **Couleurs et typographies** : variables CSS en haut de `src/styles.scss`
-  (maquette A « Signature FoodSquare » : bordeaux #7A1F2B, orange #D9530C, jaune #FFC93C, crème #FFF4E6 ; Anton + Poppins, hébergées dans `public/fonts/`).
+```
+src/app/
+├── data/      carte (menu.ts), infos du restaurant (site.ts), panier (cart.ts)
+├── pages/     accueil, menu, commande, à propos, contact, 404
+└── shared/    en-tête, pied de page, barre mobile, compteur +/−, icônes
+tests/         tests de la carte et des horaires
+```
 
-## Notes
+## Modifier le contenu
 
-- Le panier (`src/app/data/cart.ts`) est gardé dans le navigateur du client. Les plats à plusieurs prix (« 500 / 1 000 »)
-  comptent au prix le plus bas, avec la mention « dès ».
-- Téléphone, adresse et horaires figurent aussi dans `src/index.html` (données pour Google) : à modifier en même temps que `site.ts`.
-- Le formulaire de contact n'a pas de serveur : « Envoyer le message » ouvre WhatsApp avec le message déjà rédigé
-  (numéro réglé dans `site.ts`, champ `whatsapp`).
-- La mention « Ouvert aujourd'hui » calcule l'heure de fermeture à l'heure de Douala : 21h30 le lundi et les jours
-  fériés à date fixe ou liés à Pâques, 22h00 sinon. Les fêtes musulmanes (Ramadan, Tabaski, Maouloud) ne sont pas détectées.
-- Hébergement : le dossier `dist/foodsquare/browser` est statique. Sur l'hébergeur, rediriger toutes les routes
-  vers `index.html` (déjà prévu pour Netlify dans `public/_redirects` ; Vercel, Firebase Hosting… le font en une ligne).
-- Les polices sont dans `public/fonts/` : le build ne dépend plus de Google Fonts.
+- **Carte et prix** : `src/app/data/menu.ts`
+- **Téléphones, adresse, horaires, WhatsApp, réseaux sociaux** : `src/app/data/site.ts`, et aussi
+  `src/index.html` (données lues par Google)
+- **Photos** : `public/images/`
+- **Couleurs** : variables en haut de `src/styles.scss` (bordeaux `#7A1F2B`, orange `#D9530C`, jaune `#FFC93C`, crème `#FFF4E6`)
 
-## À vérifier avant la mise en ligne
+## Aperçus
 
-- [x] **Halal** : texte et carte conservés tels quels (décision du client).
-- [x] **WhatsApp** : commandes envoyées au +237 678 363 656 (confirmé par le client).
-- [x] **Facebook** : facebook.com/Restaurant.Yaounde (choix du client).
-- [x] **Instagram** : @foodsquare237. Adresse : boutique F23 du Douala Grand Mall (annuaire du mall).
-- [ ] **Photos** : remplacer les images de `public/images/` par de vraies photos en meilleure définition.
-- [ ] **Nom de domaine** : une fois connu, mettre l'adresse complète dans `og:image` (`src/index.html`)
-      et ajouter un `sitemap.xml`.
-- [ ] **Mentions légales** : nom de la société, immatriculation, responsable de publication.
+| Menu | Commande |
+|---|---|
+| ![Menu](docs/menu.png) | ![Commande](docs/commande.png) |
+
+| Mobile | Menu sur mobile |
+|---|---|
+| ![Accueil sur mobile](docs/mobile.png) | ![Menu sur mobile](docs/mobile-menu.png) |
+
+## Reste à faire
+
+- Remplacer les photos par des photos professionnelles en haute définition
+- Ajouter l'adresse complète du site dans `og:image` et un `sitemap.xml` une fois le nom de domaine choisi
+- Ajouter une page de mentions légales
+
+## Auteur
+
+**Maxime Nyadjou**, développeur Full Stack Angular / NestJS
+[GitHub](https://github.com/nyadjou-maximekevin) · [LinkedIn](https://www.linkedin.com/in/maxime-nyadjou-a55765396)
