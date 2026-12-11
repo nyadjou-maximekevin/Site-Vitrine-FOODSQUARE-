@@ -27,10 +27,8 @@ import { MobileBar } from './shared/mobile-bar';
 })
 export class App {
   constructor() {
-    // Les ancres (#tacos, #ecrire…) s'arrêtent sous l'en-tête et les onglets fixes.
     inject(ViewportScroller).setOffset(() => [0, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 140]);
 
-    // Description propre à chaque page, pour les moteurs de recherche.
     const router = inject(Router);
     const meta = inject(Meta);
     router.events.pipe(filter((e) => e instanceof NavigationEnd), takeUntilDestroyed()).subscribe(() => {

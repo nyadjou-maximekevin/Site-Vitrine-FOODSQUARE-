@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-/** Bandeau jaune défilant (Tacos ★ Burgers ★ …). */
 @Component({
   selector: 'fs-ticker',
   changeDetection: ChangeDetectionStrategy.OnPush,

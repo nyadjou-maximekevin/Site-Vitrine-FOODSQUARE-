@@ -6,9 +6,7 @@ export interface Product {
   name: string;
   desc?: string;
   price: string;
-  /** Prix de départ en FCFA, utilisé pour le total. */
   from: number;
-  /** Vrai si la carte indique plusieurs prix (« 500 / 1 000 »). */
   range: boolean;
 }
 
@@ -43,7 +41,6 @@ export class Cart {
   );
   readonly count = computed(() => this.lines().reduce((n, l) => n + l.qty, 0));
   readonly total = computed(() => this.lines().reduce((n, l) => n + l.qty * l.from, 0));
-  /** Le total est un minimum si un article a plusieurs prix. */
   readonly totalLabel = computed(() => `${this.lines().some((l) => l.range) ? 'dès ' : ''}${formatPrice(this.total())}`);
 
   constructor() {

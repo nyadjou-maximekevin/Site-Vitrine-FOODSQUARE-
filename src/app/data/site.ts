@@ -1,5 +1,4 @@
 
-
 export interface Phone {
   label: string;
   display: string;
@@ -62,7 +61,7 @@ export function isPublicHoliday(d: Date): boolean {
   if (['1-1', '2-11', '5-1', '5-20', '8-15', '12-25'].includes(md)) return true;
   const easter = easterSunday(d.getFullYear());
   const offset = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - easter) / 86400000);
-  return offset === -2 || offset === 39; // Vendredi saint, Ascension
+  return offset === -2 || offset === 39;
 }
 
 

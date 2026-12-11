@@ -38,7 +38,6 @@ export class Contact {
     return c.invalid && (c.touched || c.dirty);
   }
 
-  /** Pas de serveur : le message est envoyé au restaurant via WhatsApp, déjà rédigé. */
   protected submit() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();

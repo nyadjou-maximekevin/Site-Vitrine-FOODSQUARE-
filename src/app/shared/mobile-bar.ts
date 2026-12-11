@@ -6,7 +6,6 @@ import { Icon } from './icon';
 import { Cart } from '../data/cart';
 import { SITE, whatsappLink } from '../data/site';
 
-/** Barre d'actions fixe en bas de l'écran, sur téléphone uniquement. */
 @Component({
   selector: 'fs-mobile-bar',
   imports: [Icon, RouterLink],

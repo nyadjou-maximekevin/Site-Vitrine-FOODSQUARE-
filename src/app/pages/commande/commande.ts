@@ -40,7 +40,6 @@ export class Commande {
     return name === 'adresse' ? this.livraison && !this.form.controls.adresse.value.trim() : this.form.controls[name].invalid;
   }
 
-  /** Pas de serveur : la commande part au restaurant par WhatsApp, déjà rédigée. */
   protected submit() {
     this.tried.set(true);
     if (!this.cart.count() || this.invalid('nom') || this.invalid('telephone') || this.invalid('adresse')) return;

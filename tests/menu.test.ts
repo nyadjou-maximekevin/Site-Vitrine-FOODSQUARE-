@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { MENU } from '../src/app/data/menu.ts';
 
-// Vérifie la carte après chaque modification de prix ou de plat.
 
 test('chaque catégorie a un identifiant unique et une photo existante', () => {
   const ids = MENU.map((c) => c.id);

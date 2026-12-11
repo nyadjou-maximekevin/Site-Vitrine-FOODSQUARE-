@@ -6,7 +6,6 @@ import { productKey } from '../../data/cart';
 import { MENU } from '../../data/menu';
 import { SITE } from '../../data/site';
 
-/** Minuscules, sans accents : « Bœuf » devient « boeuf ». */
 const normalize = (s: string) => s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/\p{M}/gu, '');
 
 @Component({
@@ -33,7 +32,6 @@ export class MenuPage {
     })).filter((c) => c.items.length);
   });
   protected readonly resultCount = computed(() => this.filtered().reduce((n, c) => n + c.items.length, 0));
-  /** Deux colonnes équilibrées selon le nombre de plats, comme sur la maquette. */
   protected readonly columns = computed(() => {
     const cols: (typeof MENU)[] = [[], []];
     const h = [0, 0];
@@ -52,7 +50,6 @@ export class MenuPage {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       const root: HTMLElement = this.host.nativeElement;
-      // Catégorie active : la dernière dont le haut est passé sous les onglets.
       const update = () => {
         const sections = Array.from(root.querySelectorAll<HTMLElement>('.cat-card'))
           .map((el) => ({ el, top: el.getBoundingClientRect().top }))
@@ -64,7 +61,6 @@ export class MenuPage {
       window.addEventListener('scroll', update, { passive: true });
       destroyRef.onDestroy(() => window.removeEventListener('scroll', update));
 
-      // Arrivée depuis l'accueil avec une catégorie (#tacos, #glaces…)
       const hash = location.hash.slice(1);
       if (hash) document.fonts.ready.then(() => setTimeout(() => document.getElementById(hash)?.scrollIntoView({ behavior: 'instant' }), 50));
     });

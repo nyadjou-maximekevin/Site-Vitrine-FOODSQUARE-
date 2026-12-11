@@ -1,4 +1,3 @@
-/* FoodSquare – Maquette A « Signature FoodSquare » */
 @font-face { font-family: 'Anton'; src: url('/fonts/anton.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Poppins'; src: url('/fonts/poppins-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Poppins'; src: url('/fonts/poppins-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
@@ -49,7 +48,6 @@ p { margin: 0; }
 .section { padding: 90px 0; }
 @media (max-width: 760px) { .section { padding: 60px 0; } }
 
-/* Étiquette inclinée (« Nos incontournables ») */
 .tag {
   display: inline-block;
   font-family: var(--font-titre);
@@ -79,7 +77,6 @@ p { margin: 0; }
   @media (max-width: 760px) { flex-direction: column; align-items: flex-start; }
 }
 
-/* Boutons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   border-radius: 999px; padding: 12px 22px; font-weight: 600; font-size: 14px;
@@ -107,7 +104,6 @@ p { margin: 0; }
 
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 
-/* Bandeau bordeaux des pages intérieures (même style que l'en-tête du menu) */
 .page-hero { background: var(--bordeaux); color: #fff; position: relative; overflow: hidden; padding: 56px 0 64px;
   &::after { content: ''; position: absolute; right: -80px; top: -60px; width: 340px; height: 340px; border-radius: 50%; border: 50px solid rgba(255,255,255,.04); background: rgba(0,0,0,.06); }
   .container { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; position: relative; z-index: 1; }

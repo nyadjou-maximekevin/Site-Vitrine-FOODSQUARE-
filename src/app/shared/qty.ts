@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { Cart } from '../data/cart';
 import { Icon } from './icon';
 
-/** Bouton « + » qui devient un compteur dès que le plat est dans la commande. */
 @Component({
   selector: 'fs-qty',
   imports: [Icon],
