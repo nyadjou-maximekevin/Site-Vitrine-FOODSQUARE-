@@ -65,7 +65,7 @@ import { SITE } from '../data/site';
     }
     .nav__phone-mobile { display: none; }
     .header__actions { margin-left: auto; display: flex; align-items: center; gap: 22px; }
-    .header__phone { display: inline-flex; align-items: center; gap: 8px; color: var(--bordeaux); font-weight: 600; font-size: 14px; fs-icon { color: var(--orange); } }
+    .header__phone { display: inline-flex; align-items: center; gap: 8px; padding: 10px 0; color: var(--bordeaux); font-weight: 600; font-size: 14px; fs-icon { color: var(--orange); } }
     .panier {
       display: none; position: relative; width: 44px; height: 44px; border-radius: 10px; place-items: center; color: var(--bordeaux);
       span { position: absolute; top: 0; right: 0; min-width: 20px; padding: 0 5px; border-radius: 999px; background: var(--orange); color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; }

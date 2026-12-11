@@ -45,7 +45,7 @@
 @keyframes tourne { to { transform: rotate(360deg); } }
 
 /* ---------- FAVORIS ---------- */
-.link-arrow { display: inline-flex; align-items: center; gap: 6px; color: var(--orange); font-weight: 600; font-size: 14px; &:hover { gap: 10px; } transition: gap .15s; }
+.link-arrow { display: inline-flex; align-items: center; gap: 6px; padding: 10px 0; color: var(--orange); font-weight: 600; font-size: 14px; &:hover { gap: 10px; } transition: gap .15s; }
 .favoris { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .fav {
   background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform .2s;

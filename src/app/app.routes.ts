@@ -12,7 +12,7 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/menu/menu').then((m) => m.MenuPage),
   },
   {
-    path: 'commande', title: 'Votre commande · FoodSquare',
+    path: 'commande', title: 'Ma commande · FoodSquare',
     data: { description: 'Préparez votre commande FoodSquare et envoyez-la au restaurant par WhatsApp : à emporter, sur place ou en livraison.' },
     loadComponent: () => import('./pages/commande/commande').then((m) => m.Commande),
   },
